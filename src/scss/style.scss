@@ -2,6 +2,15 @@
 @import 'reset';
 @import 'base';
 @import 'app';
+@import 'wakuwaku';
+
+:root {
+  --waku-accent: #c0392b;
+}
+
+.waku-rank {
+  margin-bottom: 16px;
+}
 
 /* iOS Safari: inputへのフォーカス時の自動拡大を防ぐ(16px未満だと発生) */
 @media (max-width: 480px) {

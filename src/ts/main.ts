@@ -14,6 +14,8 @@ import {
 } from './store';
 import { summary, byCategory, byTool, byKind, adviceFor, findingCount, signed, Bar, ToolRow } from './stats';
 import { Inspection, Kind, Level, CheckResult, Verdict, CustomItem } from './types';
+import { announceRankUp, renderRankCard } from './wakuwaku';
+import { XP_HINT, computeRank } from './akapen-waku';
 import { initClickTracking } from './analytics';
 
 initClickTracking();
@@ -680,7 +682,17 @@ function renderTabs(): void {
   panels.forEach((p) => p.classList.toggle('hidden', onDesk ? p.dataset.panel !== 'desk' : p.dataset.panel !== state.tab));
 }
 
+// ランク（称号）。検品の記録が読み込まれてから判定する（読み込み前の0件で保存してしまわないため）
+function renderRank(): void {
+  const box = document.getElementById('rank-box');
+  if (!box || !state.uid || !state.loaded) return;
+  const r = computeRank(state.items);
+  renderRankCard(box, r, XP_HINT);
+  announceRankUp(`akapen-rank-${state.uid}`, r, true, `Lv.${r.level} になりました。人間の赤ペンが、ちゃんと積み上がっています。`);
+}
+
 function renderAll(): void {
+  renderRank();
   const pend = pendingItems().length;
   countQueue.textContent = pend ? String(pend) : '';
   const s = signed(state.items).length;
@@ -1022,6 +1034,7 @@ onAuthChange((user: User | null) => {
     state.items = [];
     state.custom = [];
     state.loaded = false;
+    document.getElementById('rank-box')?.classList.add('hidden');
     state.deskId = null;
     loginScreen.classList.remove('hidden');
     appEl.classList.add('hidden');
