@@ -17,6 +17,7 @@ import { Inspection, Kind, Level, CheckResult, Verdict, CustomItem } from './typ
 import { announceRankUp, renderRankCard } from './wakuwaku';
 import { XP_HINT, computeRank } from './akapen-waku';
 import { initClickTracking } from './analytics';
+import { countByDay, renderDailyChart } from './dailyChart';
 
 initClickTracking();
 
@@ -54,6 +55,7 @@ const statFindings = $('stat-findings');
 const statCatch = $('stat-catch');
 const habitAdvice = $('habit-advice');
 const categoryBars = $('category-bars');
+const dailyChart = $('daily-chart');
 const toolRows = $('tool-rows');
 const kindRows = $('kind-rows');
 const customForm = $<HTMLFormElement>('custom-form');
@@ -466,6 +468,11 @@ function renderHabit(): void {
   statCatch.textContent = s.catchRate === null ? '-' : `${s.catchRate}%`;
   const cats = byCategory(state.items, state.custom);
   habitAdvice.textContent = adviceFor(cats);
+  renderDailyChart(
+    dailyChart,
+    countByDay(state.items.map((i) => i.signature?.at ?? 0)),
+    { label: 'サインした検品', unit: '件' },
+  );
   barList(categoryBars, cats, 'まだミスの記録はありません。');
   rowList(toolRows, byTool(state.items), 'チェックを始めると、AIごとの傾向が見えてきます。');
   rowList(kindRows, byKind(state.items), 'チェックを始めると、種類ごとの傾向が見えてきます。');

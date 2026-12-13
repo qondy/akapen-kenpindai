@@ -1098,3 +1098,42 @@
 .textarea-body {
   min-height: 200px !important;
 }
+
+// ===== 直近30日の棒グラフ =====
+.daily-chart {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: 0 2px 12px rgba($color-primary, 0.08);
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: 120px;
+  }
+
+  &__base {
+    stroke: $color-border;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &__bar {
+    fill: $color-primary;
+  }
+
+  &__axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__summary {
+    margin-top: $spacing-sm;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+    text-align: right;
+  }
+}
